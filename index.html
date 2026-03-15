@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Experimento #731</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#050913;
+color:#d6e2ff;
+font-family:Courier New, monospace;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px 0;
+}
+
+/* fundo tecnológico */
+
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:
+linear-gradient(#0d1426 1px, transparent 1px),
+linear-gradient(90deg,#0d1426 1px, transparent 1px);
+background-size:40px 40px;
+opacity:0.3;
+animation:gridMove 40s linear infinite;
+z-index:-1;
+}
+
+@keyframes gridMove{
+0%{transform:translate(0,0)}
+100%{transform:translate(-200px,-200px)}
+}
+
+/* painel */
+
+.panel{
+width:820px;
+max-width:92%;
+max-height:85vh;
+background:rgba(10,16,32,0.95);
+border:1px solid #2c3f66;
+border-radius:12px;
+padding:35px;
+box-shadow:0 0 60px rgba(0,0,0,0.8);
+position:relative;
+backdrop-filter:blur(6px);
+
+overflow-y:auto;
+}
+
+/* scroll bonito */
+
+.panel::-webkit-scrollbar{
+width:8px;
+}
+
+.panel::-webkit-scrollbar-thumb{
+background:#4d6fb8;
+border-radius:4px;
+}
+
+.panel::-webkit-scrollbar-track{
+background:#0c1426;
+}
+
+/* scanner */
+
+.scanner{
+position:absolute;
+left:0;
+width:100%;
+height:3px;
+background:linear-gradient(90deg,transparent,#7aa7ff,transparent);
+animation:scan 5s linear infinite;
+}
+
+@keyframes scan{
+0%{top:0}
+100%{top:100%}
+}
+
+/* titulo */
+
+.title{
+text-align:center;
+font-size:24px;
+margin-bottom:25px;
+letter-spacing:3px;
+color:#7aa7ff;
+text-shadow:0 0 10px #7aa7ff;
+}
+
+/* tela */
+
+#screen{
+min-height:260px;
+line-height:1.7;
+}
+
+/* botões */
+
+button{
+margin-top:22px;
+margin-right:10px;
+padding:12px 22px;
+background:#14223f;
+border:1px solid #4d6fb8;
+color:#e4ecff;
+border-radius:6px;
+cursor:pointer;
+font-family:inherit;
+font-size:14px;
+transition:0.2s;
+}
+
+button:hover{
+background:#213a73;
+transform:translateY(-2px);
+box-shadow:0 0 10px #7aa7ff55;
+}
+
+/* barras */
+
+.progress{
+width:100%;
+height:20px;
+background:#0c1426;
+border-radius:6px;
+overflow:hidden;
+margin:10px 0;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#6fa0ff,#7affd4);
+box-shadow:0 0 10px #7aa7ff;
+}
+
+/* textos */
+
+.green{
+color:#7affb0;
+}
+
+.small{
+opacity:0.6;
+font-size:13px;
+margin-top:12px;
+}
+
+/* frase poetica */
+
+.poetic{
+font-size:22px;
+line-height:2;
+text-align:center;
+color:#cfe1ff;
+animation:fade 1.5s;
+}
+
+.textBlock{
+max-width:640px;
+margin:auto;
+line-height:1.9;
+font-size:15px;
+animation:fade 1.5s;
+}
+
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+h2{
+margin-bottom:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+
+<div class="scanner"></div>
+
+<div class="title">
+LABORATÓRIO DE ESTUDOS QUESTIONÁVEIS
+</div>
+
+<div id="screen"></div>
+<div id="controls"></div>
+
+</div>
+
+<script>
+
+const amigo="Noah"
+
+const screen=document.getElementById("screen")
+const controls=document.getElementById("controls")
+
+function digitar(texto,vel=18){
+return new Promise(resolve=>{
+let i=0
+function loop(){
+if(i<texto.length){
+screen.innerHTML+=texto.charAt(i)
+i++
+setTimeout(loop,vel)
+}else{
+screen.innerHTML+="<br>"
+resolve()
+}
+}
+loop()
+})
+}
+
+async function inicio(){
+
+await digitar("iniciando sistema...")
+await digitar("carregando experimento...")
+await digitar("verificando integridade dos dados...")
+
+setTimeout(passo1,600)
+
+}
+
+function passo1(){
+
+screen.innerHTML=`
+
+Experimento #731<br><br>
+
+Objetivo:<br>
+analisar o comportamento de dois indivíduos colocados em contato aleatório.<br><br>
+
+Participantes identificados:<br>
+Indivíduo A: Vick<br>
+Indivíduo B: ${amigo}<br><br>
+
+Status: selecionados para o experimento sem qualquer explicação.
+
+`
+
+controls.innerHTML=`<button onclick="analise()">Iniciar análise</button>`
+
+}
+
+function analise(){
+
+controls.innerHTML=""
+
+screen.innerHTML=`
+
+Analisando conversas
+<div class="progress"><div class="bar" id="p1"></div></div>
+
+Detectando momentos aleatórios
+<div class="progress"><div class="bar" id="p2"></div></div>
+
+Procurando lógica na situação
+<div class="progress"><div class="bar" id="p3"></div></div>
+
+`
+
+let p1=0,p2=0,p3=0
+
+const loop=setInterval(()=>{
+
+p1+=8
+p2+=6
+p3+=4
+
+document.getElementById("p1").style.width=p1+"%"
+document.getElementById("p2").style.width=p2+"%"
+document.getElementById("p3").style.width=p3+"%"
+
+if(p1>=100&&p2>=100&&p3>=100){
+
+clearInterval(loop)
+resultado()
+
+}
+
+},200)
+
+}
+
+function resultado(){
+
+screen.innerHTML=`
+
+Resultado parcial da análise:<br><br>
+
+ainda não sabemos exatamente como isso começou.<br><br>
+
+Pesquisadores tentaram descobrir:<br>
+• quem iniciou a interação<br>
+• por que ela continuou<br>
+• por que ainda não terminou<br><br>
+
+Resultado: inconclusivo.
+
+`
+
+controls.innerHTML=`<button onclick="final()">Ver relatório final</button>`
+
+}
+
+function final(){
+
+screen.innerHTML=`
+
+<b>RELATÓRIO FINAL — EXPERIMENTO #731</b><br><br>
+
+Após extensa análise de dados,
+os pesquisadores chegaram à conclusão:<br><br>
+
+<b>não era para esse experimento durar tanto.</b><br><br>
+
+Mas, de alguma forma,
+ele continuou funcionando.<br><br>
+
+Classificação:<br>
+<b>INESPERADAMENTE BEM-SUCEDIDO</b><br><br>
+
+Status do experimento:
+<span class="green">[ ATIVO ]</span>
+
+<div class="small">
+Os cientistas decidiram não interferir.
+</div>
+
+`
+
+controls.innerHTML=`
+
+<button onclick="encerrar()">Encerrar experimento</button>
+<button onclick="arquivo()">Abrir arquivo confidencial</button>
+
+`
+
+}
+
+function encerrar(){
+
+screen.innerHTML+=`
+
+<br><br>
+erro.<br>
+encerramento não autorizado.<br>
+dados ainda estão sendo coletados.
+
+`
+
+}
+
+function arquivo(){
+
+controls.innerHTML=""
+
+screen.innerHTML=`
+
+<div class="poetic">
+
+algumas conexões surgem por acaso.<br><br>
+
+sem planejamento.<br>
+sem explicação.<br><br>
+
+mas, de alguma forma,<br>
+continuam existindo.
+
+</div>
+
+<div class="small">
+arquivo recuperado do experimento #731
+</div>
+
+`
+
+controls.innerHTML=`
+<button onclick="textoFinal()">Abrir registro adicional</button>
+`
+
+}
+
+function textoFinal(){
+
+controls.innerHTML=""
+
+screen.innerHTML=`
+
+<div class="textBlock">
+
+<h2 style="text-align:center;color:#7aa7ff;">Registro adicional</h2>
+
+<p>୨୧ ──────────────── ₊‧✩ ˚₊‧꒰ა ʚིᵋº̣̥͙̣̥͙ᵌɞྀ ໒꒱ ‧₊˚ ✩‧₊ ──────────────── ୨୧</p>
+<p><strong>Dois anos.</strong></p>
+
+<p>É engraçado como o tempo passa rápido quando a gente nem percebe que está criando algo importante.</p>
+
+<p>Tudo começou de um jeito completamente aleatório. Dois desconhecidos na internet, uma conversa aqui, outra ali… e quando eu percebi, você já tinha virado parte da minha vida.</p>
+
+<p>Nossa amizade nunca foi perfeita o tempo todo. Teve silêncio, teve dias estranhos, teve momentos em que parecia que a gente ia se perder no caminho. Mas mesmo assim, de alguma forma, a gente continuou aqui.</p>
+
+<p>E acho que isso diz muito mais sobre a nossa amizade do que qualquer discurso bonito.</p>
+
+<p>Eu nunca fui muito bom em fazer textos enormes ou falar coisas super sentimentais. Mas se tem uma coisa que eu sei reconhecer, é quando alguém se torna importante de um jeito quieto.</p>
+
+<p>E você virou uma dessas pessoas.</p>
+
+<p>Você sempre foi mais reservado, às vezes quieto demais, mas mesmo assim eu aprendi a enxergar as pequenas coisas. As conversas aleatórias, as piadas, os momentos simples que acabam ficando na memória sem a gente perceber.</p>
+
+<p>Dois anos pode não parecer muito pra muita gente. Mas pra mim é tempo suficiente pra saber que você se tornou alguém importante.</p>
+
+<p>Esse site é só um jeito meio simples, talvez até meio bobo, de registrar isso.</p>
+
+<p>Porque no meio de tanta gente que passa pela nossa vida, algumas pessoas ficam. Mesmo com silêncio, mesmo com fases estranhas.</p>
+
+<p>E você é uma delas.</p>
+
+<p><strong>Então… feliz dois anos de amizade, Aby.</strong><br>
+Eu ainda tô aqui.<br>
+E ainda considero você alguém que vale muito a pena ter por perto.\u{1F495} </p>
+
+<p>୨୧ ──────────────── ⋅ ⋆🐾° ⋅ ── ✩ ── ⋅ ⋆🐾° ⋅ ──────────────── ୨୧</p>
+
+</div>
+
+`
+
+}
+
+inicio()
+
+</script>
+
+</body>
+</html>
